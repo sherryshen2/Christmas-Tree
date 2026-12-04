@@ -33,12 +33,14 @@ function reversePrint(parent,original){
  const reverse=original.clone();reverse.scale.z*=-1;reverse.position.z*=-1;parent.add(reverse);return reverse;
 }
 reversePrint(santa,face);
-const arm=group(santa,-.18,.34,.132);
+const shoulders=group(santa,-.18,.34,0);
+const arm=group(shoulders,0,0,.132);
 const sleeve=oval(arm,-.10,-.047,0,.16,.076,red,.078);sleeve.rotation.z=.43;
 oval(arm,-.215,-.085,.018,.058,.081,ivory,.057);oval(arm,-.266,-.09,.026,.063,.062,bark,.067);
-const backArm=reversePrint(santa,arm);
-const offering=group(arm,-.30,-.052,.064);parcelBody(offering,.205,.16,.15,gold,red);offering.scale.setScalar(.001);
-const backOffering=offering.clone();backArm.add(backOffering);
+const backArm=reversePrint(shoulders,arm);
+const offering=group(shoulders,-.30,-.09,0);
+parcelBody(offering,.23,.18,.168,gold,red);
+offering.visible=false;
 const deer=[];
 function deerPuppet(index){
  const actor=group(convoy),p=group(actor);p.scale.setScalar(index===0?.97:.91);
@@ -74,7 +76,16 @@ const traces=[];
 for(let i=1;i<colleagues.length;i++){
  const points=new Float32Array(3*14);const geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(points,3));const line=new T.Line(geo,new T.LineBasicMaterial({color:0xb64129}));line.frustumCulled=false;convoy.add(line);traces.push(line);
 }
-const santaTarget=target(convoy,'santa',v=>{backArm.rotation.z=arm.rotation.z=-v*1.22;santa.rotation.z=.12*v;offering.scale.setScalar(Math.max(.001,v));backOffering.scale.copy(offering.scale);});
+const santaTarget=target(convoy,'santa',v=>{
+ santa.rotation.z=.12*v;
+ shoulders.rotation.z=-.82*v;
+ arm.position.z=.132-.042*v;
+ backArm.position.z=-arm.position.z;
+ // Both mittens carry one level parcel on the sleigh's centerline.
+ offering.rotation.z=-shoulders.rotation.z-santa.rotation.z;
+ offering.visible=v>.001;
+ offering.scale.setScalar(Math.max(.001,v));
+});
 const moon=group(world,3.01,5.82,-.88);
 const crescent=path([.28,.74],[[-.21,.49,-.35,-.08,.00,-.45],[.14,-.57,.36,-.60,.49,-.55],[.21,-.90,-.56,-.82,-.73,-.27],[-.89,.26,-.47,.79,.28,.74]]);
 cut(moon,crescent,cream,.085);moon.rotation.z=-.20;
