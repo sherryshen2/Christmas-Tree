@@ -39,7 +39,8 @@ const sleeve=oval(arm,-.10,-.047,0,.16,.076,red,.078);sleeve.rotation.z=.43;
 oval(arm,-.215,-.085,.018,.058,.081,ivory,.057);oval(arm,-.266,-.09,.026,.063,.062,bark,.067);
 const backArm=reversePrint(shoulders,arm);
 const offering=group(shoulders,-.30,-.09,0);
-parcelBody(offering,.23,.18,.168,gold,red);
+// The lid adds 17% to the body height, bringing the closed box to a cube.
+parcelBody(offering,.23,.205,.23,gold,red);
 offering.visible=false;
 const deer=[];
 function deerPuppet(index){
@@ -79,7 +80,7 @@ for(let i=1;i<colleagues.length;i++){
 const santaTarget=target(convoy,'santa',v=>{
  santa.rotation.z=.12*v;
  shoulders.rotation.z=-.82*v;
- arm.position.z=.132-.042*v;
+ arm.position.z=.132-.016*v;
  backArm.position.z=-arm.position.z;
  // Both mittens carry one level parcel on the sleigh's centerline.
  offering.rotation.z=-shoulders.rotation.z-santa.rotation.z;
