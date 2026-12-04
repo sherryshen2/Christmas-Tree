@@ -7,26 +7,22 @@
 <title>圣诞纸雕剧场</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}body{background-color:#f9dfb6;background-image:radial-gradient(ellipse at 32% 22%,#fff0d866,transparent 72%);transition:background-color .75s}body.night{background-color:#5b4a48;background-image:radial-gradient(ellipse at 60% 35%,#d8a87816,transparent 68%)}body::before{content:"";position:fixed;inset:0;background-image:var(--fibre);background-size:192px 192px;mix-blend-mode:multiply;opacity:.32;pointer-events:none}
-body{display:grid;grid-template-rows:minmax(0,1fr) auto;height:100dvh}
-main{position:relative;min-height:0;display:grid;place-items:center;overflow:hidden}
+body{height:100dvh}
+main{position:relative;height:100%;display:grid;place-items:center;overflow:hidden}
 canvas.scene{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 button{position:fixed;right:max(18px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));width:68px;height:40px;padding:0;border:1px solid #aa7e4e77;border-radius:24px;background-color:#debd8a;background-image:var(--fibre);background-blend-mode:multiply;background-size:130px;box-shadow:inset 0 2px 4px #78532a48,0 1px 0 #fff5db,0 3px 6px #62371124;cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:3px solid #8c522a;outline-offset:5px}.disc{display:grid;place-items:center;position:absolute;top:3px;left:3px;width:32px;height:32px;border-radius:50%;background:#ffe99e var(--fibre) center/150px;background-blend-mode:multiply;box-shadow:inset 0 1px #fff4c3,0 2px 0 #bc934c,1px 3px 4px #56331558;color:#93611f;transition:transform .55s cubic-bezier(.2,.8,.3,1),background-color .55s}.disc svg{position:absolute;width:21px;height:21px;fill:currentColor}.moon-icon,.night .sun-icon{opacity:0}.night .moon-icon{opacity:1}.night .disc{transform:translateX(28px);background-color:#f5ddaa;color:#77634c}.night button{background-color:#75634e}.spinner{position:absolute;width:30px;height:30px;border:4px solid #d6b27f;border-top-color:#b25538;border-radius:50%;animation:spin .9s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){*{transition-duration:.1s!important}.spinner{animation-duration:2s}}
 
-.zoom-footer{
- position:relative;display:flex;justify-content:center;
- padding:4px 14px max(12px,env(safe-area-inset-bottom));
-}
-.zoom-strip{
- --edge:#b38d5c;--ink:#785834;--slot:#c3a373;--ribbon:#b77b4b;--fill:0%;
- display:flex;align-items:center;width:min(160px,55vw);height:44px;
-}
-.night .zoom-strip{--edge:#795f43;--ink:#ffdeb0;--slot:#806c54;--ribbon:#d1ac77}
 #scene-zoom{
- appearance:none;-webkit-appearance:none;flex:1;min-width:0;height:44px;margin:0;background:transparent;
+ --ink:#785834;--slot:#c3a373;--ribbon:#b77b4b;--fill:0%;
+ position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);
+ appearance:none;-webkit-appearance:none;width:min(160px,55vw);height:44px;margin:0;background:transparent;
  cursor:pointer;touch-action:pan-y;
 }
-#scene-zoom:focus-visible{outline:2px solid var(--ink);outline-offset:1px;border-radius:6px}
+.night #scene-zoom{--ink:#ffdeb0;--slot:#806c54;--ribbon:#d1ac77}
+#scene-zoom:focus-visible{outline:none}
+#scene-zoom:focus-visible::-webkit-slider-thumb{outline:2px solid var(--ink);outline-offset:2px}
+#scene-zoom:focus-visible::-moz-range-thumb{outline:2px solid var(--ink);outline-offset:2px}
 #scene-zoom::-webkit-slider-runnable-track{
  height:3px;border-radius:3px;background:linear-gradient(to right,var(--ribbon) var(--fill),var(--slot) var(--fill));
  box-shadow:inset 0 1px 2px #553b2470,0 1px #fff0ce98;
@@ -51,10 +47,6 @@ button:focus-visible{outline:3px solid #8c522a;outline-offset:5px}.disc{display:
 </head><body>
 <main aria-label="立体纸艺圣诞场景"><canvas class="scene" role="img" aria-label="层叠纸片圣诞树、挂饰和绕行的驯鹿雪橇"></canvas><span class="spinner" aria-hidden="true"></span></main>
 <button type="button" role="switch" aria-label="圣诞树灯" aria-checked="true"><span class="disc" aria-hidden="true"><svg class="sun-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="moon-icon" viewBox="0 0 24 24"><path d="M18.7 17.1A8.4 8.4 0 0 1 9 4.3a8.7 8.7 0 1 0 9.7 12.8Z"/></svg></span></button>
-<footer class="zoom-footer">
- <label class="zoom-strip">
-  <input id="scene-zoom" type="range" min="100" max="200" step="1" value="100" aria-label="场景放大倍率" aria-valuetext="100%">
- </label>
-</footer>
+<input id="scene-zoom" type="range" min="100" max="200" step="1" value="100" aria-label="场景放大倍率" aria-valuetext="100%">
 <script defer src="vendor/three.js"></script><script defer src="paper.js"></script><script defer src="scene.js"></script><script defer src="theatre.js"></script>
 </body></html>
